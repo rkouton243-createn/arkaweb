@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKANET - Abonnements Digitaux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #111827;
+            border-bottom: 1px solid #1f2937;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-link.active {
+            color: #60a5fa;
+        }
+
+        .mobile-menu {
+            display: none;
+            padding-bottom: 1rem;
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mobile-link.active {
+            color: #60a5fa;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .home-page {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .home-content {
+            max-width: 56rem;
+            text-align: center;
+        }
+
+        .home-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .home-subtitle {
+            font-size: 1.5rem;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .home-description {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 2.5rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .subscriptions-page {
+            padding: 3rem 1rem;
+            min-height: calc(100vh - 64px);
+        }
+
+        .subscriptions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subscriptions-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .subscriptions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .subscription-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: border-color 0.3s;
+        }
+
+        .subscription-card:hover {
+            border-color: #3b82f6;
+        }
+
+        .subscription-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .subscription-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .subscription-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .order-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .order-button:disabled {
+            background-color: #374151;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: #25d366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s;
+            text-decoration: none;
+            z-index: 999;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #20ba5a;
+        }
+
+        footer {
+            background-color: #111827;
+            border-top: 1px solid #1f2937;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+        }
+
+        .footer-contact {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .home-title {
+                font-size: 2rem;
+            }
+
+            .home-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .home-description {
+                font-size: 1rem;
+            }
+
+            .subscriptions-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .home-title {
+                font-size: 3.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1 class="logo">ARAKNET</h1>
+            
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <span id="menu-icon">☰</span>
+            </button>
+
+            <div class="nav-links">
+                <button class="nav-link active" id="nav-accueil" onclick="showPage('accueil')">Accueil</button>
+                <button class="nav-link" id="nav-abonnements" onclick="showPage('abonnements')">Abonnements</button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="mobile-link active" id="mobile-accueil" onclick="showPage('accueil'); toggleMenu();">Accueil</button>
+            <button class="mobile-link" id="mobile-abonnements" onclick="showPage('abonnements'); toggleMenu();">Abonnements</button>
+        </div>
+    </nav>
+
+    <div id="accueil" class="page active">
+        <div class="home-page">
+            <div class="home-content">
+                <h2 class="home-title">Tous vos abonnements premium à portée de main</h2>
+                <p class="home-subtitle">Netflix, Spotify, Disney+, Canal+ et plus encore</p>
+                <p class="home-description">
+                    Des prix accessibles pour tous les passionnés de divertissement au Bénin. 
+                    Commandez en quelques clics et profitez de vos services préférés instantanément.
+                </p>
+                <button class="cta-button" onclick="showPage('abonnements')">Découvrir nos offres</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="abonnements" class="page">
+        <div class="subscriptions-page">
+            <div class="subscriptions-container">
+                <h2 class="subscriptions-title">Nos Abonnements</h2>
+                <div class="subscriptions-grid">
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm0-10h2v8h-2V6z"/>
+                        </svg>
+                        <h3 class="subscription-name">Spotify</h3>
+                        <p class="subscription-price">2000 FCFA</p>
+                        <button class="order-button" onclick="orderService('Spotify')">Commander</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+                        </svg>
+                        <h3 class="subscription-name">Netflix</h3>
+                        <p class="subscription-price">3000 FCFA</p>
+                        <button class="order-button" onclick="orderService('Netflix')">Commander</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 6h-7.59l3.29-3.29L16 2l-4 4-4-4-.71.71L10.59 6H3c-1.1 0-2 .89-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.11-.9-2-2-2zm0 14H3V8h18v12zM9 10v8l7-4z"/>
+                        </svg>
+                        <h3 class="subscription-name">Canal+</h3>
+                        <p class="subscription-price">2900 FCFA</p>
+                        <button class="order-button" onclick="orderService('Canal+')">Commander</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 6h-7.59l3.29-3.29L16 2l-4 4-4-4-.71.71L10.59 6H3c-1.1 0-2 .89-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.11-.9-2-2-2zm0 14H3V8h18v12zM9 10v8l7-4z"/>
+                        </svg>
+                        <h3 class="subscription-name">IPTV</h3>
+                        <p class="subscription-price">Bientôt Disponible</p>
+                        <button class="order-button" disabled>Bientôt Disponible</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2v-2zm0-10h2v8h-2V6z"/>
+                        </svg>
+                        <h3 class="subscription-name">Apple Music</h3>
+                        <p class="subscription-price">2000 FCFA</p>
+                        <button class="order-button" onclick="orderService('Apple Music')">Commander</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+                        </svg>
+                        <h3 class="subscription-name">Disney+</h3>
+                        <p class="subscription-price">2500 FCFA</p>
+                        <button class="order-button" onclick="orderService('Disney+')">Commander</button>
+                    </div>
+
+                    <div class="subscription-card">
+                        <svg class="subscription-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <h3 class="subscription-name">Gemini</h3>
+                        <p class="subscription-price">2500 FCFA</p>
+                        <button class="order-button" onclick="orderService('Gemini')">Commander</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/22990110479" target="_blank" class="whatsapp-button" title="Contact WhatsApp">
+        <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <footer>
+        <p class="footer-text">© 2024 ARKANET. Tous droits réservés.</p>
+        <p class="footer-contact">Contact: +229 90 11 04 79</p>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            document.getElementById(pageName).classList.add('active');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            document.getElementById('nav-' + pageName).classList.add('active');
+            
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            mobileLinks.forEach(link => link.classList.remove('active'));
+            document.getElementById('mobile-' + pageName).classList.add('active');
+        }
+
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            mobileMenu.classList.toggle('open');
+            menuIcon.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
+        }
+
+        function orderService(serviceName) {
+            const message = `Bonjour, je souhaite commander l'abonnement ${serviceName}`;
+            window.open(`https://wa.me/22990110479?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
